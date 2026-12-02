@@ -2,7 +2,7 @@
 
 This directory contains the internal Python modules used by the paper reproduction pipeline.
 
-**All commands must be run through `main.py` in the parent `paper_reproduction/` directory.** The modules listed below are implementation components and do not provide independent command-line interfaces.
+Pipeline commands run through `main.py` in the parent `paper_reproduction/` directory. The graphical abstract is generated separately by `plot_graphical_abstract.py`.
 
 For installation instructions, dataset access, disk requirements, and the recommended reproduction workflow, see the [main README](../README.md).
 
@@ -19,6 +19,7 @@ For installation instructions, dataset access, disk requirements, and the recomm
 | `analysis_tables.py` | Aggregates results from all 288 recordings into CSV/NPZ tables and maps numerical results to paper outputs. |
 | `render.py` | Registers bundled fonts, validates analysis inputs, and generates selected or complete figures and tables with an output manifest. |
 | `render_plots.py` | Produces depth distributions, condition summaries, temporal maps, boundary panels, residual maps, and point-cloud visualizations. |
+| `plot_graphical_abstract.py` | Generates the four-panel graphical abstract from the recording summary. |
 | `render_tables.py` | Generates the seven computed tables in CSV and LaTeX formats using the manuscript layouts. |
 | `storage.py` | Manages staging directories and preserves intermediate files on success or failure. |
 | `incremental.py` | Processes recordings sequentially, validates checkpoints, removes eligible raw downloads from the dedicated cache, and exports numerical and rendered results. |
@@ -170,6 +171,16 @@ python main.py render \
 - Complete rendering requires full-dataset aggregate tables.
 - Selected rendering produces only the requested figures, provided all required recording analyses are available.
 - Figure and table outputs are recorded in `render_manifest.json`.
+
+**Graphical abstract:** From `paper_reproduction/`, run:
+
+```bash
+python scripts/plot_graphical_abstract.py
+```
+
+This separate script reads `results/analysis/derived/tables/recording_summary.csv` and writes `graphical_abstract.png` and `graphical_abstract.pdf` to `results/figures/`, overwriting existing files with those names. It requires the complete recording summary, pandas, and Matplotlib. It is not part of `main.py render` or its output manifest.
+
+The panels show signed bias, spatial standard deviation, root mean square error, and pixel temporal RMS. Lines show the median across four resolution and lighting configurations; shading shows their minimum and maximum.
 
 ### 2.5 `all` — Run the Complete Analysis Pipeline
 

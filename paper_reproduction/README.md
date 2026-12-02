@@ -269,6 +269,16 @@ python main.py render \
 
 Each selected figure requires the analysis results for all recordings on which it depends.
 
+### Generate the graphical abstract
+
+After generating the complete recording summary in `results/analysis/derived/tables/`, run:
+
+```bash
+python scripts/plot_graphical_abstract.py
+```
+
+This separate script plots signed bias and the other configuration-envelope metrics using descriptive axis labels. It writes `graphical_abstract.png` and `graphical_abstract.pdf` to `results/figures/`, overwriting files with those names. It is not included in the paper rendering command or its manifest. See the [script reference](scripts/README.md) for details.
+
 ## 6. Paths, Checkpoints, and Reruns
 
 ### Default directories
